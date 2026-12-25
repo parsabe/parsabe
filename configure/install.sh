@@ -113,13 +113,11 @@ sudo apt update && sudo apt install signal-desktop
 python tubaf.py
 
 
-cd /home/hounaar
-python -m venv venv
-echo 'source venv/bin/activate' >> ~/.zshrc
-source ~/.zshrc
+sudo apt update
+sudo apt install -y curl git ca-certificates
 
+sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
+echo "deb [signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
+sudo apt update && sudo apt install claude-desktop
 
-pip install numpy pandas scikit-learn matplotlib seaborn telert csvkit euporie tensor torch 
-
-
-
+curl -fsSL https://claude.ai/install.sh | bash
